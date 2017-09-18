@@ -11,7 +11,7 @@ All files necessary to run a service need to be put into the service directory (
 
 The service will be run in its directory; it will be the current directory during execution.
 
-### Reading input, writing output
+## Reading input, writing output
 Input and output for services is done with files. Input files are passed to the service in its local `/input` directory, output files must be written to its local `/output` directory.
 
 ```
@@ -37,3 +37,34 @@ In case no output files are produced by a service a subsequent service _will not
 A service should not assume input files to have any specific names. Nor should it produce output files where names have specific meaning. Exception: a service with several different output ports can tag its output files with the name of the port the data is flowing out from, e.g. "12344-portA". A subsequent _switch_ operation then can react on such tags.
 
 Even though output files should have no special names they should be named in a manner so they can be sorted chronologically - at least if several files are produced per execution. Then the CSFE will process them in the order they were created.
+
+How the input/output files are structured is of no concern to the CSFE. That's a matter of the contracts between the services and their environment.
+
+## Service definition
+Each service needs to be accompanied by a service definition file called `service.json`:
+
+```
+/split
+  service.json
+  split.exe
+  some_useful_lib.dll
+  ...
+  /input
+  /output
+```
+
+The service definition contains some meta-data to be collected by the CSFE service crawler before it compiles a flow description.
+
+The service definition's structure is small and simple:
+
+```
+{
+  "name":"split",
+  "executable":"mono",
+  "arguments": "split.exe"
+}
+```
+
+* _name_: Name of service to be used in flow descriptions. If the name is missing the name of the service directory is assumed.
+* _executable_: The name of the file to be run by the CSFE. It can be the service program's name itself or - as in the above case - a runtime to use. When starting the service with this command the current directory is the service directory.
+* _arguments_: Any data to pass to the executable on the command line. Use `%argument` in this string if the service should be parameterised by the operation in the flow description.
