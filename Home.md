@@ -8,4 +8,4 @@ You can use the CSFE as a standalone executable. It is developed with C# on the 
 * [Syntax for data flow descriptions](Syntax-for-data-flow-descriptions)
 * [Structure of a CSFE solution](Structure-of-a-CSFE-solution)
 * [Anatomy of a service](Anatomy-of-a-service)
-* Running the CSFE standalone
+* [Running the CSFE standalone](Running-the-CSFE-standalone)
