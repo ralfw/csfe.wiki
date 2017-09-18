@@ -31,7 +31,7 @@ For example, what if input data comes in two different kinds which require diffe
                 |  |
                 |  + --(a)--> S --(b)--> T --(output)---+-->\
                 |                                       |
-                +--(x)--> U --(output)-------(output)---+
+                +--(x)--> U ------(output)--------------+
                
 ```
 
@@ -45,8 +45,10 @@ A _switch_ operation consists of several flows separated by `,` within `(...)` b
 
 Each flow is started with a tag (`A:` and `X:` in this example). The CSFE uses the tag to decide which flow to let process the data coming from the preceding operation. For that purpose the _switch_ looks at the output files of `classify` and checks if their filenames end with `A` or `X` like `01234-A` or `abcde-X`.
 
-If an operation has several outputs then it needs to tag its output files all going into the same service local `/output` directory. A _switch_ operation immediaely following such an operation then will route the files depending on the tag.
+If an operation has several outputs then it needs to tag its output files all going into the same service local `/output` directory. A _switch_ operation immediately following such an operation then will route the files depending on the tag.
 
 At the end of the _switch_, however, output from all paths will be united into a single input for the next operation, e.g.
 
 `classify > (A: S > T, X: U) > W`
+
+This is even true if no explicit downstream operation is present. Then the output from _switch_ will become the output of the flow.
