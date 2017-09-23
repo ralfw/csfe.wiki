@@ -66,5 +66,5 @@ The service definition's structure is small and simple:
 ```
 
 * _name_: Name of service to be used in flow descriptions. If the name is missing the name of the service directory is assumed.
-* _executable_: The name of the file to be run by the CSFE. It can be the service program's name itself or - as in the above case - a runtime to use. When starting the service with this command the current directory is the service directory.
+* _executable_: The name of the file to be run by the CSFE. It can be the service program's name itself or - as in the above case - a runtime to use. When starting the service with this command the current directory is the service directory. Use `%path` in this string as a placeholder for the service directory. This will be necessary if the executable is located in the service directory (e.g. a Go program) instead of being globally available (e.g. a runtime like *mono* or *ruby*).
 * _arguments_: Any data to pass to the executable on the command line. Use `%argument` in this string if the service should be parameterised by the operation in the flow description.
